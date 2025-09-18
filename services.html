@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layanan Kami - RAMDAN - Zenith Creations & Partners</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <style>
+      :root {
+        --luxury-bg-dark: #1a1a1a; /* Deep Charcoal */
+        --luxury-bg-medium: #2c2c2c; /* Slightly lighter charcoal for contrast */
+        --luxury-accent-gold: #daa520; /* Goldenrod */
+        --luxury-text-light: #f8f9fa; /* Off-white */
+        --luxury-text-muted: #adb5bd; /* Muted grey for secondary text */
+      }
+
+      body {
+        font-family: "Lato", sans-serif;
+        background-color: var(--luxury-bg-dark);
+        color: var(--luxury-text-light);
+        line-height: 1.7;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      .navbar-brand {
+        font-family: "Playfair Display", serif;
+        color: var(--luxury-accent-gold);
+      }
+
+      .navbar {
+        background-color: var(--luxury-bg-dark);
+        border-bottom: 1px solid var(--luxury-bg-medium);
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+      }
+
+      .navbar-brand {
+        font-size: 1.8rem;
+        color: var(--luxury-accent-gold) !important;
+      }
+
+      .nav-link {
+        color: var(--luxury-text-light) !important;
+        font-weight: 500;
+        margin-left: 15px;
+        transition: color 0.3s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--luxury-accent-gold) !important;
+      }
+
+      .hero-banner {
+        background: linear-gradient(
+            rgba(26, 26, 26, 0.7),
+            rgba(26, 26, 26, 0.7)
+          ),
+          url("https://via.placeholder.com/1920x400/2c2c2c/DAA520?text=Our+Services+Banner")
+            no-repeat center center/cover;
+        color: var(--luxury-text-light);
+        padding: 6rem 0;
+        text-align: center;
+      }
+
+      .hero-banner h1 {
+        font-size: 3.5rem;
+        margin-bottom: 0;
+      }
+
+      .section-padding {
+        padding: 5rem 0;
+      }
+
+      .bg-medium {
+        background-color: var(--luxury-bg-medium);
+      }
+
+      .card {
+        background-color: var(--luxury-bg-medium);
+        color: var(--luxury-text-light);
+        border: 1px solid var(--luxury-accent-gold);
+        border-radius: 8px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%; /* Ensure cards in a row have equal height */
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      .card-img-top {
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+        height: 200px; /* Fixed height for image consistency */
+        object-fit: cover;
+        object-position: center;
+      }
+
+      .card-title {
+        color: var(--luxury-accent-gold);
+        font-size: 1.75rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .card-text {
+        color: var(--luxury-text-muted);
+      }
+
+      .footer {
+        background-color: var(--luxury-bg-dark);
+        border-top: 1px solid var(--luxury-bg-medium);
+        padding: 2.5rem 0;
+        color: var(--luxury-text-muted);
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"
+          >RAMDAN - Zenith Creations & Partners</a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Beranda</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">Tentang Kami</a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                aria-current="page"
+                href="services.html"
+                >Layanan Kami</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#clients">Klien Kami</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Hubungi Kami</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero-banner d-flex align-items-center">
+      <div class="container">
+        <h1 class="display-4">Layanan Kami</h1>
+      </div>
+    </section>
+
+    <section class="section-padding">
+      <div class="container">
+        <h2 class="text-center mb-5">
+          Solusi Lengkap untuk Kebutuhan Kreatif Anda
+        </h2>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="card">
+              <img
+                src="https://via.placeholder.com/400x200/2c2c2c/DAA520?text=Event+Corporate"
+                class="card-img-top"
+                alt="Event Corporate"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Event Corporate</h5>
+                <p class="card-text text-muted">
+                  Dari peluncuran produk yang spektakuler hingga konferensi
+                  skala besar, kami mengelola setiap detail untuk menciptakan
+                  event korporat yang profesional dan berkesan.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card">
+              <img
+                src="https://via.placeholder.com/400x200/2c2c2c/DAA520?text=Konser+Musik"
+                class="card-img-top"
+                alt="Konser Musik"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Konser Musik & Festival</h5>
+                <p class="card-text text-muted">
+                  Kami memiliki keahlian dalam mengatur konser dan festival
+                  musik, memastikan pengalaman yang tak terlupakan bagi penonton
+                  dan artis.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card">
+              <img
+                src="https://via.placeholder.com/400x200/2c2c2c/DAA520?text=Pameran+Perdagangan"
+                class="card-img-top"
+                alt="Pameran Perdagangan"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Pameran Perdagangan & Expo</h5>
+                <p class="card-text text-muted">
+                  Membantu Anda merencanakan dan melaksanakan pameran
+                  perdagangan yang efektif untuk menarik prospek dan memperkuat
+                  brand.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card">
+              <img
+                src="https://via.placeholder.com/400x200/2c2c2c/DAA520?text=Desain+Booth+Kustom"
+                class="card-img-top"
+                alt="Desain Booth Kustom"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Desain Booth Kustom</h5>
+                <p class="card-text text-muted">
+                  Menciptakan desain booth yang unik, inovatif, dan mencerminkan
+                  identitas brand Anda secara maksimal.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card">
+              <img
+                src="https://via.placeholder.com/400x200/2c2c2c/DAA520?text=Produksi+Booth"
+                class="card-img-top"
+                alt="Produksi Booth"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Produksi & Fabrikasi Booth</h5>
+                <p class="card-text text-muted">
+                  Dari konsep hingga realisasi, kami memastikan setiap elemen
+                  booth dibuat dengan material berkualitas tinggi dan presisi.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card">
+              <img
+                src="https://via.placeholder.com/400x200/2c2c2c/DAA520?text=Signage+Display"
+                class="card-img-top"
+                alt="Signage & Display"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Signage & Display Pameran</h5>
+                <p class="card-text text-muted">
+                  Produksi signage dan display menarik yang menunjang
+                  visibilitas dan pesan pemasaran Anda di setiap pameran.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card">
+              <img
+                src="https://via.placeholder.com/400x200/2c2c2c/DAA520?text=Instalasi+Struktur"
+                class="card-img-top"
+                alt="Instalasi Struktur"
+              />
+              <div class="card-body">
+                <h5 class="card-title">
+                  Instalasi & Pembongkaran Struktur Pameran
+                </h5>
+                <p class="card-text text-muted">
+                  Jasa profesional untuk instalasi dan pembongkaran cepat serta
+                  aman untuk semua jenis struktur pameran.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card">
+              <img
+                src="https://via.placeholder.com/400x200/2c2c2c/DAA520?text=Manajemen+Lokasi"
+                class="card-img-top"
+                alt="Manajemen Lokasi"
+              />
+              <div class="card-body">
+                <h5 class="card-title">Manajemen Lokasi & Logistik</h5>
+                <p class="card-text text-muted">
+                  Mengelola semua aspek logistik, mulai dari pengiriman hingga
+                  penempatan material di lokasi pameran.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card">
+              <img
+                src="https://via.placeholder.com/400x200/2c2c2c/DAA520?text=Peralatan+Multimedia"
+                class="card-img-top"
+                alt="Peralatan Multimedia"
+              />
+              <div class="card-body">
+                <h5 class="card-title">
+                  Penyewaan Peralatan Pameran & Multimedia
+                </h5>
+                <p class="card-text text-muted">
+                  Menyediakan berbagai peralatan pameran dan multimedia modern
+                  untuk meningkatkan pengalaman pengunjung.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p class="mb-0">
+          &copy; <span id="currentYear"></span> RAMDAN - Zenith Creations &
+          Partners. Hak Cipta Dilindungi.
+        </p>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+    </script>
+  </body>
+</html>

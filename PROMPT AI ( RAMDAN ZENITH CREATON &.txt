@@ -1,0 +1,44 @@
+PROMPT AI ( RAMDAN ZENITH CREATON & PARTNERS )
+
+"Buatkan saya struktur website multi-halaman yang profesional dan elegan untuk sebuah agency RAMDAN - Zenith Creations & Partners, yang bergerak di bidang Event Organizer, Desain & Produksi Booth/Stand, dan Kontraktor Pameran.
+Tema:
+
+Tema desain harus mewah (luxury) dengan latar belakang gelap (deep charcoal) dan aksen emas (goldenrod).
+Font Judul: Gunakan 'Playfair Display', serif untuk semua judul (<h1> hingga <h6>) dan nama brand di navbar.
+Font Teks Tubuh: Gunakan 'Lato', sans-serif untuk semua paragraf dan teks lainnya.
+Pastikan Anda mengimpor kedua font ini dari Google Fonts di setiap file HTML.
+Gunakan skema warna berbasis variabel CSS (--luxury-bg-dark, --luxury-bg-medium, --luxury-accent-gold, --luxury-text-light, --luxury-text-muted) seperti yang sudah kita tentukan sebelumnya untuk konsistensi.
+Struktur Halaman (dalam file HTML terpisah):
+
+index.html (Halaman Beranda / Landing Page)
+Navbar: Harus memiliki link yang berfungsi ke semua halaman lain (Beranda, Tentang Kami, Layanan Kami, Klien Kami, Hubungi Kami). Navbar harus responsif (menggunakan Bootstrap toggler) dan tetap di atas saat scroll (fixed-top).
+Hero Section: Bagian pembuka yang menarik dengan judul besar, tagline, dan tombol "Mulai Proyek Anda" (berlink ke contact.html).
+Tentang Kami (Ringkas): Bagian singkat yang memperkenalkan agency (sekitar 2-3 paragraf).
+Layanan Unggulan Kami: Tampilkan 3 layanan utama (Event Organizer, Desain & Produksi Booth/Stand, Kontraktor Pameran) dalam bentuk kartu (card) dengan ikon dan deskripsi singkat.
+Klien Kami: Bagian dengan logo placeholder beberapa klien mewah (gunakan filter grayscale dan efek hover yang memunculkan warna/kecerahan). Gunakan carousel Bootstrap jika memungkinkan untuk lebih banyak logo.
+Hubungi Kami (CTA): Bagian Call-to-Action singkat dengan tombol yang berlink ke contact.html.
+Footer: Informasi hak cipta dan kredit.
+about.html (Halaman Tentang Kami)
+Navbar: Sama persis dengan index.html (sehingga bisa navigasi kembali ke halaman mana pun).
+Hero/Banner: Judul "Tentang Kami" yang menonjol.
+Konten Detil: Paragraf yang lebih panjang tentang visi, misi, nilai-nilai agency, dan mungkin struktur tim (gunakan teks placeholder yang relevan).
+Footer: Sama dengan index.html.
+services.html (Halaman Layanan Kami)
+Navbar: Sama persis dengan index.html.
+Hero/Banner: Judul "Layanan Kami" yang menonjol.
+Daftar Layanan Lengkap: Tampilkan setiap layanan secara lebih rinci (misal, 5-7 layanan, atau detail lebih lanjut untuk 3 layanan utama) menggunakan cards atau grid layout dengan gambar placeholder dan deskripsi lebih panjang. Contoh: Event Corporate, Konser Musik, Pameran Dagang, Desain Booth Kustom, Produksi Signage, Instalasi Pameran.
+Footer: Sama dengan index.html.
+contact.html (Halaman Hubungi Kami)
+Navbar: Sama persis dengan index.html.
+Hero/Banner: Judul "Hubungi Kami" yang menonjol.
+Formulir Kontak: Formulir lengkap dengan kolom Nama, Email, Subjek, dan Pesan.
+Informasi Kontak: Alamat kantor (placeholder), nomor telepon (placeholder), alamat email (placeholder), dan jam operasional (placeholder).
+Peta Lokasi (Opsional): Sisipkan iframe peta Google Maps placeholder.
+Footer: Sama dengan index.html.
+Persyaratan Teknis:
+
+Gunakan Bootstrap 5 untuk grid system, komponen (navbar, cards, buttons, form), dan responsivitas.
+Semua gambar harus berupa placeholder (misalnya dari https://via.placeholder.com atau https://unsplash.com/photos/random). Pastikan ukuran dan rasio aspek gambar cocok.
+Pastikan semua link navigasi di navbar dan tombol mengarah ke file .html yang benar (misal: <a href="about.html">).
+Teks placeholder harus relevan dan profesional untuk agency semacam ini.
+Mohon berikan kode HTML lengkap untuk masing-masing file (index.html, about.html, services.html, contact.html), termasuk CSS inline yang diperlukan di setiap file untuk menjaga konsistensi tema luxury."

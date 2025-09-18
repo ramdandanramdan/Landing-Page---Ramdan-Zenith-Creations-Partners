@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAMDAN - Zenith Creations & Partners</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <style>
+      :root {
+        --luxury-bg-dark: #1a1a1a; /* Deep Charcoal */
+        --luxury-bg-medium: #2c2c2c; /* Slightly lighter charcoal for contrast */
+        --luxury-accent-gold: #daa520; /* Goldenrod */
+        --luxury-text-light: #f8f9fa; /* Off-white */
+        --luxury-text-muted: #adb5bd; /* Muted grey for secondary text */
+      }
+
+      body {
+        font-family: "Lato", sans-serif;
+        background-color: var(--luxury-bg-dark);
+        color: var(--luxury-text-light);
+        line-height: 1.7;
+        /* --- Perubahan untuk background image global --- */
+        background-image: url("img/bg-home.png");
+        background-size: cover; /* Memastikan gambar mencakup seluruh area */
+        background-attachment: fixed; /* Membuat background tetap saat scroll */
+        background-position: center center; /* Memposisikan gambar di tengah */
+        /* --- Akhir perubahan background image global --- */
+      }
+
+      /* Tambahkan overlay gelap pada konten jika background image terlalu terang */
+      .content-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(
+          0,
+          0,
+          0,
+          0.6
+        ); /* Warna overlay hitam dengan transparansi */
+        z-index: -1; /* Pastikan overlay di bawah konten */
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      .navbar-brand {
+        font-family: "Playfair Display", serif;
+        color: var(--luxury-accent-gold);
+      }
+
+      .navbar {
+        background-color: var(
+          --luxury-bg-dark
+        ); /* Tetap gunakan warna dark agar navbar solid */
+        border-bottom: 1px solid var(--luxury-bg-medium);
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+      }
+      /* Optional: tambahkan transparansi pada navbar jika ingin melihat background dari navbar */
+      /* .navbar {
+          background-color: rgba(26, 26, 26, 0.8);
+      } */
+
+      .navbar-brand {
+        font-size: 1.8rem;
+        color: var(--luxury-accent-gold) !important;
+      }
+
+      .nav-link {
+        color: var(--luxury-text-light) !important;
+        font-weight: 500;
+        margin-left: 15px;
+        transition: color 0.3s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--luxury-accent-gold) !important;
+      }
+
+      .btn-gold {
+        background-color: var(--luxury-accent-gold);
+        color: var(--luxury-bg-dark);
+        border: none;
+        padding: 0.8rem 2rem;
+        font-weight: bold;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+      }
+
+      .btn-gold:hover {
+        background-color: #c48c1a; /* Slightly darker gold */
+        color: var(--luxury-bg-dark);
+        transform: translateY(-2px);
+      }
+
+      .hero-section {
+        /* Hapus background lama dari hero-section karena background utama sudah di body */
+        background: none;
+        color: var(--luxury-text-light);
+        padding: 10rem 0;
+        text-align: center;
+        position: relative; /* Penting untuk z-index overlay */
+        z-index: 1; /* Pastikan konten hero di atas overlay */
+      }
+      /* Tambahkan overlay khusus untuk hero section jika diinginkan, atau biarkan transparan */
+      .hero-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(26, 26, 26, 0.7); /* Overlay gelap khusus hero */
+        z-index: -1;
+      }
+
+      .hero-section h1 {
+        font-size: 4rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+      }
+
+      .hero-section p {
+        font-size: 1.5rem;
+        margin-bottom: 2.5rem;
+        color: var(--luxury-text-muted);
+      }
+
+      .section-padding {
+        padding: 5rem 0;
+        position: relative; /* Penting untuk z-index overlay */
+        z-index: 1; /* Pastikan konten section di atas overlay */
+      }
+      /* Tambahkan background color dengan transparansi pada section-padding agar teks mudah dibaca */
+      .section-padding:not(.bg-medium) {
+        /* Hindari konflik dengan .bg-medium */
+        background-color: rgba(
+          26,
+          26,
+          26,
+          0.7
+        ); /* Overlay gelap untuk section default */
+      }
+
+      .bg-medium {
+        background-color: rgba(
+          44,
+          44,
+          44,
+          0.85
+        ); /* Slightly transparent medium background */
+      }
+
+      .card {
+        background-color: var(--luxury-bg-medium);
+        color: var(--luxury-text-light);
+        border: 1px solid var(--luxury-accent-gold);
+        border-radius: 8px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%; /* Ensure cards in a row have equal height */
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      .card-title {
+        color: var(--luxury-accent-gold);
+        font-size: 1.75rem;
+        margin-bottom: 1rem;
+      }
+
+      .card-icon {
+        font-size: 3.5rem;
+        color: var(--luxury-accent-gold);
+        margin-bottom: 1.5rem;
+      }
+
+      /* Modifikasi untuk logo klien */
+      .client-logo {
+        background-color: var(
+          --luxury-bg-medium
+        ); /* Latar belakang untuk setiap kotak logo */
+        padding: 15px; /* Padding di sekitar logo */
+        border-radius: 12px; /* Sudut membulat */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Shadow ringan */
+        transition: transform 0.3s ease, box-shadow 0.3s ease,
+          background-color 0.3s ease;
+        display: flex; /* Menggunakan flexbox */
+        flex-direction: column; /* Mengatur item dalam kolom (vertikal) */
+        justify-content: center; /* Memusatkan secara vertikal */
+        align-items: center; /* Memusatkan secara horizontal */
+        height: 150px; /* Tinggi disesuaikan untuk menampung teks */
+        border: 1px solid rgba(255, 255, 255, 0.1); /* Border tipis samar */
+      }
+
+      .client-logo:hover {
+        transform: translateY(-5px) scale(1.02); /* Sedikit naik dan membesar saat hover */
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5); /* Shadow lebih gelap saat hover */
+        background-color: #3a3a3a; /* Sedikit lebih gelap saat hover */
+      }
+
+      .client-logo img {
+        filter: grayscale(100%);
+        transition: filter 0.3s ease, transform 0.3s ease;
+        max-height: 60px; /* Tinggi maksimal gambar logo disesuaikan */
+        max-width: 90%; /* Lebar maksimal gambar logo agar tidak melebihi kotak */
+        object-fit: contain;
+        margin-bottom: 10px; /* Jarak antara logo dan teks */
+      }
+
+      .client-logo img:hover {
+        filter: grayscale(0%);
+        transform: scale(1.1); /* Memperbesar sedikit gambar logo saat hover */
+      }
+
+      .client-logo-name {
+        color: var(--luxury-text-light); /* Warna teks nama brand */
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-align: center;
+        opacity: 0.8; /* Sedikit transparan */
+        transition: opacity 0.3s ease;
+      }
+
+      .client-logo:hover .client-logo-name {
+        opacity: 1; /* Teks lebih jelas saat hover */
+        color: var(--luxury-accent-gold); /* Ubah warna teks saat hover */
+      }
+
+      .footer {
+        background-color: var(--luxury-bg-dark);
+        border-top: 1px solid var(--luxury-bg-medium);
+        padding: 2.5rem 0;
+        color: var(--luxury-text-muted);
+        text-align: center;
+        position: relative; /* Penting untuk z-index overlay */
+        z-index: 1; /* Pastikan konten footer di atas overlay */
+      }
+    </style>
+    <link rel="preload" href="img/bg-home.png" as="image" />
+  </head>
+  <body>
+    <div class="content-overlay"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"
+          >RAMDAN - Zenith Creations & Partners</a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html"
+                >Beranda</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">Tentang Kami</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="services.html">Layanan Kami</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#clients">Klien Kami</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Hubungi Kami</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero-section d-flex align-items-center">
+      <div class="container">
+        <h1 class="display-3">
+          Mewujudkan Visi Anda Menjadi Pengalaman Tak Terlupakan
+        </h1>
+        <p class="lead">
+          Kami adalah mitra Anda dalam menciptakan event, desain booth, dan
+          pameran kelas dunia.
+        </p>
+        <a href="contact.html" class="btn btn-gold btn-lg">Mulai Proyek Anda</a>
+      </div>
+    </section>
+
+    <section class="section-padding" id="about-brief">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center">
+            <h2 class="mb-4">Tentang RAMDAN - Zenith Creations & Partners</h2>
+            <p class="lead text-muted">
+              Kami adalah agency kreatif terkemuka yang berdedikasi untuk
+              memberikan solusi komprehensif dalam Event Organizer, Desain &
+              Produksi Booth/Stand, dan Kontraktor Pameran. Dengan pengalaman
+              bertahun-tahun dan tim ahli, kami berkomitmen untuk mewujudkan
+              setiap ide menjadi realitas yang memukau.
+            </p>
+            <p class="text-muted">
+              Fokus kami adalah pada kualitas, inovasi, dan eksekusi yang
+              sempurna. Kami percaya bahwa setiap detail penting untuk
+              menciptakan kesan yang tak terlupakan dan mencapai tujuan klien
+              kami.
+            </p>
+            <a
+              href="about.html"
+              class="btn btn-outline-light mt-3"
+              style="
+                border-color: var(--luxury-accent-gold);
+                color: var(--luxury-accent-gold);
+              "
+              >Pelajari Lebih Lanjut</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-medium" id="services-featured">
+      <div class="container">
+        <h2 class="text-center mb-5">Layanan Unggulan Kami</h2>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="card p-4 text-center">
+              <div class="card-body">
+                <i class="fas fa-calendar-alt card-icon mb-4"></i>
+                <h5 class="card-title">Event Organizer</h5>
+                <p class="card-text text-muted">
+                  Menciptakan dan mengelola acara-acara berkesan, dari konsep
+                  hingga eksekusi, untuk berbagai skala dan jenis event.
+                </p>
+                <a
+                  href="services.html"
+                  class="btn btn-outline-light mt-3"
+                  style="
+                    border-color: var(--luxury-accent-gold);
+                    color: var(--luxury-accent-gold);
+                  "
+                  >Lihat Detail</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card p-4 text-center">
+              <div class="card-body">
+                <i class="fas fa-ruler-combined card-icon mb-4"></i>
+                <h5 class="card-title">Desain & Produksi Booth/Stand</h5>
+                <p class="card-text text-muted">
+                  Merancang dan membangun booth pameran yang inovatif dan
+                  fungsional untuk menonjolkan brand Anda.
+                </p>
+                <a
+                  href="services.html"
+                  class="btn btn-outline-light mt-3"
+                  style="
+                    border-color: var(--luxury-accent-gold);
+                    color: var(--luxury-accent-gold);
+                  "
+                  >Lihat Detail</a
+                >
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card p-4 text-center">
+              <div class="card-body">
+                <i class="fas fa-hard-hat card-icon mb-4"></i>
+                <h5 class="card-title">Kontraktor Pameran</h5>
+                <p class="card-text text-muted">
+                  Solusi lengkap untuk konstruksi dan instalasi pameran dengan
+                  standar kualitas tertinggi.
+                </p>
+                <a
+                  href="services.html"
+                  class="btn btn-outline-light mt-3"
+                  style="
+                    border-color: var(--luxury-accent-gold);
+                    color: var(--luxury-accent-gold);
+                  "
+                  >Lihat Detail</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding" id="clients">
+      <div class="container">
+        <h2 class="text-center mb-5">Klien Kami</h2>
+        <div id="clientCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="row justify-content-center align-items-center g-4">
+                <div class="col-6 col-md-3 col-lg-2 text-center">
+                  <div class="client-logo">
+                    <img
+                      src="img/bvlgari.svg"
+                      class="img-fluid"
+                      alt="BVLGARI"
+                    />
+                    <span class="client-logo-name">BVLGARI</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 text-center">
+                  <div class="client-logo">
+                    <img
+                      src="img/calvin klein.svg"
+                      class="img-fluid"
+                      alt="Calvin Klein"
+                    />
+                    <span class="client-logo-name">Calvin Klein</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 text-center">
+                  <div class="client-logo">
+                    <img src="img/polo.jpg" class="img-fluid" alt="Polo" />
+                    <span class="client-logo-name">Polo Ralph Lauren</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 text-center">
+                  <div class="client-logo">
+                    <img src="img/chanel.webp" class="img-fluid" alt="Chanel" />
+                    <span class="client-logo-name">Chanel</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 text-center">
+                  <div class="client-logo">
+                    <img src="img/gucci.webp" class="img-fluid" alt="Gucci" />
+                    <span class="client-logo-name">Gucci</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="row justify-content-center align-items-center g-4">
+                <div class="col-6 col-md-3 col-lg-2 text-center">
+                  <div class="client-logo">
+                    <img src="img/hermes.webp" class="img-fluid" alt="Hermes" />
+                    <span class="client-logo-name">Hermes</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 text-center">
+                  <div class="client-logo">
+                    <img src="img/lv.jpg" class="img-fluid" alt="LV" />
+                    <span class="client-logo-name">Louis Vuitton</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 text-center">
+                  <div class="client-logo">
+                    <img src="img/prada.avif" class="img-fluid" alt="Prada" />
+                    <span class="client-logo-name">Prada</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 text-center">
+                  <div class="client-logo">
+                    <img src="img/nike.png" class="img-fluid" alt="Nike" />
+                    <span class="client-logo-name">Nike</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2 text-center">
+                  <div class="client-logo">
+                    <img src="img/adidas.svg" class="img-fluid" alt="Adidas" />
+                    <span class="client-logo-name">Adidas</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#clientCarousel"
+            data-bs-slide="prev"
+          >
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#clientCarousel"
+            data-bs-slide="next"
+          >
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-padding bg-medium text-center">
+      <div class="container">
+        <h2 class="mb-4">Siap Memulai Proyek Anda Berikutnya?</h2>
+        <p class="lead text-muted mb-5">
+          Mari diskusikan bagaimana kami dapat membantu mewujudkan visi Anda
+          menjadi kenyataan yang spektakuler.
+        </p>
+        <a href="contact.html" class="btn btn-gold btn-lg"
+          >Hubungi Kami Sekarang</a
+        >
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <p class="mb-0">
+          &copy; <span id="currentYear"></span> RAMDAN - Zenith Creations &
+          Partners. Hak Cipta Dilindungi.
+        </p>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+    </script>
+  </body>
+</html>
